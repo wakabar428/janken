@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8">
+        <title>じゃんけん</title>
+        <style>
+            body {
+                font-family: sans-serif;
+                background: #111;
+                color: white;
+                text-align: center;
+                padding: 40px;
+            }
+            button {
+                font-size: 24px;
+                padding: 12px 24px;
+                margin: 8px;
+                background: gold;
+                border: none;
+                cursor: pointer;
+            }
+            #result {
+                font-size: 24px;
+            }
+            #score {
+                color: lightblue;
+                font-size: 20px;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>じゃんけん</h1>
+        <button id="rock">グー</button>
+        <button id="scissors">チョキ</button>
+        <button id="paper">パー</button>
+        <p id="result"></p>
+        <p id="score"></p>
+        <script>
+            let win = 0;
+            let lose = 0;
+            let draw = 0;
+            const hands = ["グー", "チョキ", "パー"];
+            const play = (myHand) => {
+                const index = Math.floor(Math.random() * 3);
+                const cpuHand = hands[index];
+                let message = "負け";
+                if (myHand === cpuHand) {
+                    message = "あいこ";
+                    draw++;
+                } else if (   (myHand === "グー" && cpuHand === "チョキ") || (myHand === "チョキ" && cpuHand === "パー") || (myHand === "パー" && cpuHand === "グー")) {
+                    message = "勝ち";
+                    win++;
+                }  else {
+                    lose++;
+                }
+                document.querySelector("#result").textContent = `あなた: ${myHand} / 相手: ${cpuHand} / ${message}`;
+                document.querySelector("#score").textContent = `${win}勝 ${lose}敗 ${draw}あいこ`;
+            };
+            document.querySelector("#rock").addEventListener("click", () => {
+                play("グー");
+            });
+            document.querySelector("#scissors").addEventListener("click", () => {
+                play("チョキ");
+            });
+            document.querySelector("#paper").addEventListener("click", () => {
+                play("パー");
+            });
+        </script>
+    </body>
+</html>
